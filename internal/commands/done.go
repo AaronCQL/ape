@@ -2,13 +2,10 @@ package commands
 
 import (
 	"flag"
-	"regexp"
+	"strings"
 )
 
 const doneUsage = `ape done <id> "<summary>" [--code <sha>]`
-
-// codeSuffix is the "(code <sha>)" done appends; a summary ending in one would record it twice.
-var codeSuffix = regexp.MustCompile(`\(code [^()]*\)$`)
 
 // Done runs `ape done` with its arguments (after the subcommand name). See SPEC.md.
 func Done(env Env, args []string) error {
@@ -18,7 +15,7 @@ func Done(env Env, args []string) error {
 	if err != nil {
 		return err
 	}
-	if codeSuffix.MatchString(summary) {
+	if hasCodeSuffix(summary) {
 		return fail(ExitUsage, "summary ends in (code …); done adds it: give the sha as --code <sha>")
 	}
 	return withLock(env, func() error { return finish(env, "done", n, summary, false, *code) })
@@ -42,4 +39,15 @@ func numAndText(fs *flag.FlagSet, args []string, usage, what string) (int, strin
 		return 0, "", usageErr(usage, "empty %s", what)
 	}
 	return n, text, nil
+}
+
+// hasCodeSuffix reports whether s ends in "(code …)", no parenthesis inside: the suffix done appends, which a
+// summary ending in one would record twice.
+func hasCodeSuffix(s string) bool {
+	rest, ok := strings.CutSuffix(s, ")")
+	if !ok {
+		return false
+	}
+	i := strings.LastIndexAny(rest, "()")
+	return i >= 0 && strings.HasPrefix(rest[i:], "(code ")
 }

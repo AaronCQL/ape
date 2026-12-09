@@ -3,8 +3,8 @@ package commands
 import (
 	"os"
 	"path/filepath"
-	"regexp"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -25,7 +25,7 @@ func TestCommit(t *testing.T) {
 	// From the main root (ape/...), from inside ape/ (relative), and absolute.
 	env.Cwd = filepath.Join(ape, "ref")
 	out := run(t, env, Commit, "-m", "notes", "new.md", filepath.Join(env.MainRoot, "ape", "ref", "old.md"), "gone.md")
-	if !regexp.MustCompile(`^[0-9a-f]{7,}\n$`).MatchString(out) {
+	if sha, ok := strings.CutSuffix(out, "\n"); !ok || len(sha) < 7 || strings.Trim(sha, "0123456789abcdef") != "" {
 		t.Fatalf("printed %q, want a short sha", out)
 	}
 	if head := mustGit(t, ape, "rev-parse", "--short", "HEAD"); out != head+"\n" {
