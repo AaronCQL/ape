@@ -157,5 +157,5 @@ Run in a code repo's main worktree root (`git rev-parse --show-toplevel` = main 
 ## Tests
 
 - Unit tests per package; golden tests for board rendering (`testdata/*.golden`, `-update` flag).
-- Integration tests build the binary once (`TestMain`) and run it in temp git repos (`t.TempDir()`).
+- Integration tests build the binary once (`TestMain`) and run it in temp git repos (`t.TempDir()`). `APE_BIN=<absolute path>` runs that binary instead (another build or implementation of ape) and builds nothing.
 - Race test: 20 concurrent `ape new` processes → 20 distinct numbers, 20 commits, `.next` = 21; 5 concurrent `ape start` of one task → exactly one exit 0, four exit 2; 20 concurrent `set` on 20 tasks → 20 commits, all labels applied; 10 `set` (5 on hand-edited tasks) racing 10 `ape commit` of hand edits (tracked and new files) → 25 commits, each `edit` before its `set`.

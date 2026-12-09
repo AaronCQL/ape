@@ -17,7 +17,8 @@ import (
 	"time"
 )
 
-// apeBin is the binary TestMain builds; env is the isolated environment every process here runs with.
+// apeBin is the binary under test ($APE_BIN, else TestMain builds it); env is the isolated environment every
+// process here runs with.
 var (
 	apeBin string
 	env    []string
@@ -34,12 +35,20 @@ func testMain(m *testing.M) int {
 		return 1
 	}
 	defer os.RemoveAll(dir)
-	apeBin = filepath.Join(dir, "ape")
-	build := exec.Command("go", "build", "-o", apeBin, ".")
-	build.Dir = ".."
-	if out, err := build.CombinedOutput(); err != nil {
-		fmt.Fprintf(os.Stderr, "go build: %v\n%s", err, out)
-		return 1
+	if bin := os.Getenv("APE_BIN"); bin != "" {
+		if !filepath.IsAbs(bin) {
+			fmt.Fprintf(os.Stderr, "APE_BIN=%s: want an absolute path\n", bin)
+			return 1
+		}
+		apeBin = bin
+	} else {
+		apeBin = filepath.Join(dir, "ape")
+		build := exec.Command("go", "build", "-o", apeBin, ".")
+		build.Dir = ".."
+		if out, err := build.CombinedOutput(); err != nil {
+			fmt.Fprintf(os.Stderr, "go build: %v\n%s", err, out)
+			return 1
+		}
 	}
 
 	home := filepath.Join(dir, "home")
