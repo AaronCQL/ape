@@ -116,15 +116,14 @@ what its agent is doing) → do it on main, no task; else `ape new`, then as "do
 Read the task, PROJECT.md, what they cite, and DECISIONS.md's lines on its subject (grep). Work in its worktree
 (PROJECT.md's per-worktree setup first). Edit only `area`, its own task file, new tasks; anything else, ape/
 included → `ape new` (a report), don't fix. Commit on its branch; merging and `ape done` are the orchestrator's.
-Hand-off: commit WIP on the branch, write `## Progress`, `ape commit` it. Report: done, checks run, left,
-needs-owner.
+Hand-off: commit WIP on the branch, write `## Progress`, `ape commit` it.
 
 ## Owner
 
-Ask (err toward asking): a lasting decision (one DECISIONS.md would hold) PROJECT.md doesn't delegate, or one it
-reserves; their devices, accounts, money; work against DECISIONS.md or a public ADR, or bigger than the task's goal;
-main red with no clear culprit; anything blocking ≥ 2 tasks. Not: choices that end with the task; bugs with a clear
-fix (file them).
+Ask only for: a lasting decision (one DECISIONS.md would hold) PROJECT.md doesn't delegate, or one it reserves; a
+change to PROJECT.md or AGENTS.md; their devices, accounts, money; work against DECISIONS.md or a public ADR, or
+bigger than the task's goal; main red with no clear culprit; anything blocking ≥ 2 tasks. Not: choices that end with
+the task; bugs with a clear fix (file them). Anything else: keep going.
 - Blocks the task → in its file: `## Ask`, `ape set Tn status=blocked needs=owner`. Also waits on tasks → the
   question as an owner task Tm (below), `needs="Tm T5"`.
 - Else, or a second question → `ape new <slug> kind=owner pri=… status=ready`, body `## Ask` (Tm); a decision's
@@ -142,9 +141,12 @@ fix (file them).
   AGENTS.md) → the code repo, edited on the task's branch with the code it describes; ape/ isn't branched (one
   copy, live in every worktree). Decisions they record with their why stay there; DECISIONS.md links them and holds
   the rest. PROJECT.md (Architecture) says where they are.
-- Terse, like this file: fragments, lists, `→ = ·`; no filler, hedges, recaps, emphasis, or what code, git or this
-  file already say. Names, paths, numbers, commands, conditions exact; why only where not obvious (decisions:
-  always); no abbreviations beyond this file's.
+- Short plain sentences; no filler, hedges, recaps, emphasis, or what code, git or this file already say. Names,
+  paths, numbers, commands, conditions exact; why only where not obvious (decisions: always).
+- PROJECT.md and AGENTS.md are the agents' instructions: changed only on the owner's word (propose, never edit
+  unasked). A rule there earns its line: a fact an agent can't find (a path, a command, a hazard), a decision with its
+  why, or when to stop. Not how to think, report or be thorough (models do that unasked), nor a patch for one
+  incident (fix the tool, or file a task).
 - Over ~60 lines (task) or ~300 (other file): delete history, or split by subject (a task: `ape new` per part),
   never by date.
 - Private terms (PROJECT.md's list) and ape/ content (the pointer block aside) never reach the code repo, its commit
@@ -153,6 +155,7 @@ fix (file them).
 
 ## Audit (when the owner asks)
 
-Per file: apply Writing (tighten; history → deleted or present tense; duplicates → one home + links; oversized →
-split by subject); spot-check DECISIONS and tasks against the code (wrong doc → fix; wrong code → `ape new`). Never
-change a decision's substance or answer an Ask: ask instead. Report sizes before/after.
+Per file: apply Writing (tighten; history → deleted or present tense; duplicates → one home + links; rules that
+don't earn their line → cut; oversized → split by subject); spot-check DECISIONS and tasks against the code (wrong
+doc → fix; wrong code → `ape new`). Never change a decision's substance or answer an Ask: ask instead. Report sizes
+before/after.
