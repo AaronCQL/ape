@@ -20,7 +20,7 @@ ape/
 kind: bug | feat | spike | chore | owner    # owner = only the owner can do it (a device, an account, an answer)
 pri: 1 | 2 | 3                              # 1 now, 2 next, 3 later
 status: new | triage | ready | blocked      # doing = its worktree exists (ape start); never written
-area: <paths it may touch>                  # `.` = whole repo
+area: <paths it expects to touch>           # `.` = whole repo; a guess for clash checks, not a fence
 excl: yes                                   # must run alone in its area (a scripted split, a rename, a format)
 needs: owner | Tn [Tn…]                     # only while blocked; `ape done Tn` takes Tn out
 from: <who>@<sha> | <tracker ref>          # where it came from, if outside ape (`web@3f2a9c1`, `gh#91`)
@@ -114,8 +114,9 @@ what its agent is doing) → do it on main, no task; else `ape new`, then as "do
 ## Agent (on a task)
 
 Read the task, PROJECT.md, what they cite, and DECISIONS.md's lines on its subject (grep). Work in its worktree
-(PROJECT.md's per-worktree setup first). Edit only `area`, its own task file, new tasks; anything else, ape/
-included → `ape new` (a report), don't fix. Commit on its branch; merging and `ape done` are the orchestrator's.
+(PROJECT.md's per-worktree setup first). Edit what the goal needs, inside `area` or not (name files outside it in
+the report); in ape/ only its own task file and new tasks. Anything off the goal, ape/ included → `ape new` (a
+report), don't fix. Commit on its branch; merging and `ape done` are the orchestrator's.
 Hand-off: commit WIP on the branch, write `## Progress`, `ape commit` it.
 
 ## Owner
